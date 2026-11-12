@@ -41,6 +41,12 @@ data/raw/*.txt
       │
       ▼
  pipeline.py      – CLI entry point tying it all together
+      │
+      ▼
+ api.py           – FastAPI service exposing the pipeline over HTTP
+      │
+      ▼
+ static/          – vanilla HTML/CSS/JS frontend (served by api.py)
 ```
 
 ## Setup
@@ -78,6 +84,27 @@ python -m src.pipeline ask "Why wasn't implied consent enough in the Home Depot 
 This prints the retrieved chunks (with similarity scores and source
 filenames) followed by the generated, cited answer.
 
+## Web UI
+
+Once the index is built (`python -m src.pipeline ingest`), run the API
+server:
+
+```bash
+uvicorn src.api:app --reload
+```
+
+Then open `http://localhost:8000` in a browser. The frontend is a single
+static page (`static/index.html` + `style.css` + `app.js`, no build step,
+no framework) that calls one endpoint:
+
+- `POST /api/ask` — body `{"question": "...", "top_k": 4}`, returns the
+  generated answer plus the retrieved chunks (source, chunk index,
+  similarity score).
+
+This is a thin layer: `src/api.py` calls the exact same `retrieve()` and
+`generate_answer()` functions the CLI uses — no logic is duplicated between
+the two interfaces.
+
 ## Tests
 
 ```bash
@@ -92,4 +119,3 @@ hybrid (keyword + vector) search, no eval harness yet. Planned next:
 - [ ] Hybrid search (BM25 + dense, reciprocal rank fusion)
 - [ ] Cross-encoder reranking on the top-k candidates
 - [ ] Small hand-labeled eval set + retrieval recall@k metric
-- [ ] Swap placeholder dataset for a real legal/regulatory corpus

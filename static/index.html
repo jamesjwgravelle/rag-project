@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Privacy Findings Assistant</title>
+  <link rel="stylesheet" href="/style.css" />
+</head>
+<body>
+  <div class="page">
+    <header class="header">
+      <h1>Privacy Findings Assistant</h1>
+      <p class="subtitle">
+        RAG over real Canadian privacy-regulator decisions &mdash; Clearview AI,
+        Tim Hortons, LifeLabs, Home Depot/Meta
+      </p>
+    </header>
+
+    <form id="ask-form" class="ask-form">
+      <input
+        id="question"
+        type="text"
+        placeholder="e.g. Why wasn't implied consent enough in the Home Depot case?"
+        autocomplete="off"
+      />
+      <button type="submit" id="ask-button">Ask</button>
+    </form>
+
+    <div class="examples">
+      <span class="examples-label">Try:</span>
+      <button class="example-chip" type="button">What security failures led to the LifeLabs breach?</button>
+      <button class="example-chip" type="button">Why was Clearview AI's facial recognition found to violate PIPEDA?</button>
+      <button class="example-chip" type="button">What made Tim Hortons' location-tracking consent invalid?</button>
+    </div>
+
+    <section id="result" class="result hidden">
+      <div id="loading" class="loading hidden">
+        <span class="spinner"></span> Retrieving and generating&hellip;
+      </div>
+
+      <div id="answer-block" class="answer-block hidden">
+        <h2>Answer</h2>
+        <p id="answer-text"></p>
+      </div>
+
+      <div id="sources-block" class="sources-block hidden">
+        <h2>Retrieved sources</h2>
+        <div id="sources-list"></div>
+      </div>
+
+      <div id="error-block" class="error-block hidden"></div>
+    </section>
+  </div>
+
+  <script src="/app.js"></script>
+</body>
+</html>
