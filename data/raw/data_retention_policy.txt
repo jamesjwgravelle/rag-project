@@ -1,0 +1,44 @@
+ACME CORP — DATA RETENTION POLICY
+Policy No. IG-014 | Effective Date: January 1, 2026 | Owner: Information Governance
+
+1. PURPOSE
+This policy establishes the minimum and maximum retention periods for records created or received
+by Acme Corp in the course of business, and sets out the process for secure disposal once a record's
+retention period has lapsed.
+
+2. DEFINITIONS
+"Record" means any information, regardless of format, that documents a business transaction,
+decision, or communication.
+"Retention Period" means the length of time a Record must be kept before it becomes eligible for
+disposal.
+"Legal Hold" means a directive issued by the Legal department suspending normal disposal of Records
+relevant to actual or reasonably anticipated litigation, audit, or investigation.
+
+3. RETENTION SCHEDULE
+3.1 Financial records (invoices, expense reports, tax filings) must be retained for seven (7) years
+from the end of the fiscal year in which they were created.
+3.2 Employee personnel files must be retained for the duration of employment plus seven (7) years.
+3.3 Customer contracts must be retained for the life of the contract plus six (6) years following
+termination or expiry.
+3.4 Routine internal email correspondence not falling into another category above must be retained
+for two (2) years.
+3.5 Security incident reports must be retained for five (5) years from the date the incident is
+closed.
+
+4. LEGAL HOLD OVERRIDE
+Where a Legal Hold has been issued, the ordinary Retention Schedule in Section 3 is suspended for
+the affected Records until the Legal Hold is formally lifted in writing by the Legal department.
+Any employee who becomes aware of a Legal Hold is prohibited from deleting, altering, or disposing
+of relevant Records, regardless of what the Retention Schedule would otherwise permit.
+
+5. DISPOSAL
+5.1 Disposal of physical Records must be by cross-cut shredding or a certified secure destruction
+vendor.
+5.2 Disposal of electronic Records must render the data unrecoverable, consistent with the
+standards set out in the Acme Corp Information Security Policy (IG-002).
+5.3 Disposal must be logged, including the Record category, disposal date, and method used.
+
+6. EXCEPTIONS
+Any request to retain a Record beyond its scheduled disposal date, or to dispose of a Record early,
+must be approved in writing by both the relevant department head and the Information Governance
+team.
