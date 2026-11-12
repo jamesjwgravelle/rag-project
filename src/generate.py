@@ -15,9 +15,10 @@ from src.retrieve import RetrievedChunk
 OLLAMA_MODEL = "llama3.1:8b"  # swap for whatever you have pulled locally
 
 SYSTEM_PROMPT = (
-    "You are a compliance assistant answering questions using ONLY the provided "
-    "policy excerpts. Cite the source filename for every claim you make, like "
-    "(source: data_retention_policy.txt). If the excerpts don't contain the "
+    "You are a privacy-law research assistant answering questions using ONLY the "
+    "provided excerpts from real Canadian privacy regulator findings (OPC, IPC, "
+    "OIPC). Cite the source filename for every claim you make, like "
+    "(source: clearview_ai_finding.txt). If the excerpts don't contain the "
     "answer, say so explicitly instead of guessing."
 )
 

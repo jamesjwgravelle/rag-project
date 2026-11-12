@@ -1,15 +1,26 @@
-# Minimal RAG Pipeline
+# Privacy-Findings RAG Pipeline
 
 A small, from-scratch Retrieval-Augmented Generation (RAG) pipeline built to
 understand — and demonstrate — every stage of the process end to end, rather
 than relying on a framework that hides the mechanics.
 
-Currently indexed over a placeholder dataset of four fictional corporate
-policy documents (`data/raw/`). The structure (numbered sections, defined
-terms, cross-references) is intentionally similar to real regulatory and
-legal text, so the pipeline can be repointed at a real legal/regulatory
-corpus (e.g. Ontario Energy Board decisions) with no changes to the code —
-just different `.txt` files in `data/raw/`.
+Indexed over four real Canadian privacy-regulator findings (`data/raw/`),
+each summarized from the public decision with its citation preserved:
+
+- **Clearview AI** (PIPEDA Findings #2021-001) — biometric data, facial
+  recognition, consent, appropriate purpose
+- **Tim Hortons app** (PIPEDA Findings #2022-001) — location tracking,
+  consent, data minimization, accountability/PIA
+- **LifeLabs breach** (Ontario IPC PHIPA Decision 122 / BC OIPC IR 20-02) —
+  security safeguards, breach notification, PHIPA
+- **Home Depot / Meta** (PIPEDA Findings #2023-001) — ad-tech data sharing,
+  meaningful consent, third-party processor terms
+
+Chosen for variety (consent, biometrics/AI, breach response, ad-tech data
+sharing) so retrieval has to do real work distinguishing between them, and
+for direct relevance to AI-governance/privacy-compliance roles. The pipeline
+is agnostic to the dataset — swapping in a different corpus (e.g. a different
+jurisdiction's decisions) is just different `.txt` files in `data/raw/`.
 
 ## Architecture
 
@@ -61,7 +72,7 @@ python -m src.pipeline ingest
 Ask a question:
 
 ```bash
-python -m src.pipeline ask "How long do we have to retain financial records?"
+python -m src.pipeline ask "Why wasn't implied consent enough in the Home Depot case?"
 ```
 
 This prints the retrieved chunks (with similarity scores and source

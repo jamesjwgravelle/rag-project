@@ -1,0 +1,70 @@
+JOINT INVESTIGATION — LIFELABS INC. DATA BREACH
+Ontario Information and Privacy Commissioner (IPC), PHIPA Decision 122, with the British Columbia
+Office of the Information and Privacy Commissioner (OIPC), Investigation Report 20-02.
+Date issued: June 25, 2020.
+
+1. BACKGROUND
+LifeLabs, a diagnostics and laboratory testing company, detected a cyberattack on October 28, 2019,
+after a third-party security assessment flagged suspicious network activity on its online
+appointment booking system ("System D"). The subsequent investigation found that attackers had
+been accessing LifeLabs' systems periodically since at least November 24, 2018, with the last known
+unauthorized activity on November 1, 2019. The attackers demanded a ransom, which LifeLabs paid; in
+exchange, the attackers provided four datasets covering Systems A, B, C, and D. Investigators could
+not verify the attackers' claim that these four datasets represented the full extent of what was
+taken, so the confirmed scope of the breach was limited to what LifeLabs itself could verify.
+Approximately 8.6 million unique individuals were affected — roughly 7.2 million in Ontario and 1.3
+million in British Columbia. Compromised data included names, health card numbers, dates of birth,
+laboratory test results for some individuals, healthcare provider details, and a set of failed
+login/password pairs that LifeLabs had been collecting with no stated purpose.
+
+2. SECURITY FAILURES IDENTIFIED
+- Webservers remained exposed to known, publicly disclosed critical vulnerabilities in the Telerik
+  web application framework; LifeLabs was not monitoring Canadian cybersecurity alert channels for
+  notices of this kind.
+- Patch management was inadequate: a security alert regarding one such vulnerability was delivered
+  to the junk-mail folder of a non-security staff member's inbox and the required patch was never
+  applied.
+- Webserver service accounts held unnecessary administrator-level privileges, contrary to a
+  least-privilege security model.
+- Logging and monitoring of privileged account activity were insufficient; no security information
+  and event management (SIEM) alert corresponded to the breach while it was occurring.
+- The network lacked adequate segmentation, allowing lateral movement between systems.
+- Vulnerability scanning was insufficient in both frequency and tooling.
+- Security staffing was inadequate relative to the size of the organization — four dedicated
+  security staff among roughly 5,700 employees.
+- File integrity monitoring was absent on the affected webservers.
+- LifeLabs had no in-force, finalized written IT security policies at the relevant time; the
+  policies it produced to investigators were still in draft form.
+- LifeLabs rated the risk of harm from the breach as low; the investigators assessed the actual risk
+  as medium-to-high.
+
+3. PROVISIONS FOUND CONTRAVENED
+3.1 Ontario (Personal Health Information Protection Act, PHIPA): section 12(1) and section 13(1)
+(duty to implement reasonable safeguards and secure retention/disposal practices); sections 10(1)
+and 10(2) (information practices); section 30(2) (collection of more personal health information
+than reasonably necessary); section 12(2) (notification of affected individuals).
+3.2 British Columbia (Personal Information Protection Act, PIPA): section 34 (reasonable security
+arrangements); section 5(a) (policies and practices); section 11 (collection limited to what is
+appropriate in the circumstances).
+
+4. ORDERS
+(1) Subscribe appropriate security personnel to the Telerik security notification list and ensure
+ongoing monitoring of it.
+(2) Implement comprehensive, finalized, in-force written information-management and IT security
+policies.
+(3) Cease collecting failed login/password pairs and dispose of records of this kind already held.
+(4) Implement a process to proactively notify all affected individuals of which specific categories
+of their personal health information were compromised, without requiring them to submit a formal
+access-to-information request.
+(5) Clarify and formalize LifeLabs' status as an agent or health information custodian under PHIPA
+in its contractual arrangements with Trillium Health Partners and any similarly situated Ontario
+healthcare custodians.
+
+5. RECOMMENDATION
+LifeLabs was further encouraged to consult independent third-party experts on whether a period of
+credit monitoring longer than the one year it had offered to affected individuals would be
+appropriate given the sensitivity of the compromised information.
+
+6. DEADLINES
+Orders (1) through (4) were to be completed by August 7, 2020; order (5) by February 7, 2021, both
+subject to possible extension in light of circumstances arising from the COVID-19 pandemic.

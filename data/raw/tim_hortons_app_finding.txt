@@ -1,0 +1,59 @@
+PIPEDA FINDINGS #2022-001 — THE TDL GROUP CORP. (TIM HORTONS)
+Joint investigation: Office of the Privacy Commissioner of Canada (OPC), Commission d'acces a
+l'information du Quebec, Information and Privacy Commissioner of Alberta, and Information and
+Privacy Commissioner for British Columbia.
+Date issued: June 1, 2022.
+
+1. BACKGROUND
+From May 2019 to June 2020, the Tim Hortons mobile app used a software development kit (SDK) from
+a U.S. third party, Radar, to collect users' precise GPS location data. Collection occurred in the
+background, sometimes as frequently as every few minutes, including while the app was closed and
+while users were outside Canada. Radar processed this data to infer each user's approximate home
+and work locations, detect when a user travelled more than 100 kilometres from their inferred home,
+and log visits to nine named competitor locations and major sports venues. Tim Hortons' stated
+purpose was to enable geofenced, targeted advertising for coffee and related products. Tim Hortons
+never in fact used the location data for that purpose; it used only aggregated, de-identified data
+for limited trend analytics. The SDK was disabled in June 2020 and fully removed in September 2020.
+
+2. PRINCIPLES AND SECTIONS FOUND VIOLATED
+2.1 Appropriate purpose — PIPEDA subsection 5(3). The OPC found that a reasonable person would not
+consider the purpose of this collection appropriate in the circumstances.
+2.2 Consent — PIPEDA section 6.1 and Principle 4.3 of Schedule 1. The OPC found that Tim Hortons
+did not obtain valid, meaningful consent for the scope of collection that actually occurred.
+2.3 Equivalent provisions of Quebec's Private Sector Act and the Alberta and British Columbia
+Personal Information Protection Acts were also found contravened.
+
+3. REASONING ON CONSENT
+The Android permission prompt stated that location would be used only while the app was in use; the
+iOS prompt did not address background collection at all. The app's FAQ stated that location was
+used "only while you have the app open," which the OPC found to be misleading. Under the Alberta
+and British Columbia statutes, consent obtained on the basis of misleading information is
+considered invalid. Users were never informed that background tracking could occur every few
+minutes, in any location, whenever the device was powered on; without that information, their
+consent could not be meaningful.
+
+4. REASONING ON DATA MINIMIZATION AND PURPOSE
+Tim Hortons had no legitimate operational need to collect the volume and sensitivity of location
+data it collected, particularly since it never used that data for the stated advertising purpose.
+The resulting loss of privacy — most of which arose from tracking while the app was closed — was
+disproportionate to any realistic marketing benefit. Less invasive alternatives existed, such as
+allowing users to manually enter a home or work address rather than continuously tracking GPS
+location.
+
+5. ADDITIONAL FINDINGS
+5.1 Contractual safeguards: Radar's contract with Tim Hortons contained vague clauses that could
+have permitted Radar to use or disclose the collected data, including in de-identified form, for
+its own purposes. The OPC found these contractual protections inadequate given the sensitivity of
+the data involved.
+5.2 Accountability: Tim Hortons collected this data for over a year without using it for its stated
+purpose, applied inconsistent permission requests across iOS and Android, and had not conducted a
+privacy impact assessment at key decision points in the app's development.
+
+6. RECOMMENDATIONS AND OUTCOME
+The OPC recommended that Tim Hortons (a) delete all remaining location data and any data derived
+from it, and ensure its service providers do the same; and (b) establish and maintain a privacy
+management program covering this app and future apps, including privacy impact assessments at key
+decision points, a process to ensure that any future collection is necessary and proportional to a
+stated purpose, and consistent privacy communications across platforms. Tim Hortons committed to
+implementing the program within twelve months, with quarterly compliance updates to the OPC. The
+matter was found well-founded and conditionally resolved.

@@ -1,0 +1,68 @@
+PIPEDA FINDINGS #2023-001 — HOME DEPOT OF CANADA INC.
+Office of the Privacy Commissioner of Canada (OPC).
+Date issued: January 26, 2023.
+
+1. BACKGROUND
+Since 2018, Home Depot of Canada used a Meta (formerly Facebook) advertising feature called
+"Offline Conversions" to measure the effect of its Facebook ad campaigns on in-store sales.
+Customers who requested an electronic receipt at checkout were asked to provide an email address
+for that purpose. Home Depot then transmitted to Meta, for each such transaction, a cryptographically
+hashed version of the customer's email address along with the purchase date and time, a transaction
+identifier, the sale amount, and a general product department category (for example, lumber,
+hardware, or paint). Meta attempted to match the hashed email against its own user records to
+identify a corresponding Facebook account and, where a match was found, returned to Home Depot
+aggregated advertising-effectiveness reports. Under its standard terms, Meta was also permitted to
+use the matched data for its own purposes, including improving its ad-targeting models and building
+"lookalike" audiences for other advertisers. The practice applied only to customers requesting an
+e-receipt; customers who took a paper receipt or who purchased online were not affected. The
+complainant who triggered this investigation discovered the data sharing through Facebook's
+"Off-Facebook Activity" disclosure feature; when he raised the issue with Home Depot directly,
+Home Depot initially told him it had not shared his information.
+
+2. PRINCIPLES AND SECTIONS FOUND VIOLATED
+The OPC found that Home Depot failed to obtain valid, meaningful consent for this disclosure,
+relying on the following provisions of Schedule 1 to PIPEDA: Principle 4.3 (knowledge and consent),
+Principle 4.3.2 (reasonable efforts to ensure the individual is advised of the purposes for which
+information will be used), Principle 4.3.4 (the form of consent required, having regard to the
+sensitivity of the information), and Principle 4.3.5 (an organization's purposes must be ones a
+reasonable person would consider appropriate in the circumstances); and section 6.1 (consent is
+valid only if it is reasonable to expect that the individual would understand the nature,
+purpose, and consequences of the collection, use, or disclosure to which they are consenting).
+
+3. REASONING ON CONSENT
+3.1 Form of consent: Home Depot relied on implied consent through its general privacy statement.
+The OPC rejected this, finding that customers requesting an e-receipt would not reasonably expect
+their transaction information to be disclosed to a third-party social media platform for
+advertising-measurement purposes; express, opt-in consent was required. The OPC noted that while
+the specific data elements shared were not especially sensitive in isolation, purchase history
+information can become sensitive depending on context, and particularly once combined with the
+detailed behavioural profiles Meta maintains on its users.
+3.2 Meaningfulness: Home Depot's privacy statement was not made available to customers at the point
+of the e-receipt request itself, and customers had no particular reason to seek it out at that
+moment. Where the statement did address data use, it relied on vague language such as improving
+"our products and services" and referred generally to undefined "business purposes," which did not
+adequately disclose that information would be shared with Meta specifically.
+3.3 Scope of purpose: Meta's own terms permitted it to use the matched data for purposes beyond
+measuring Home Depot's ad effectiveness, including improving Meta's own ad-delivery algorithms and
+personalizing content both on and off its platform. The OPC found these downstream uses went beyond
+what Home Depot's stated purpose disclosed and beyond what an affected customer would reasonably
+have understood or agreed to.
+3.4 Withdrawal of consent: Home Depot's practice of allowing customers to opt out only after their
+information had already been shared with Meta was found insufficient; a meaningful choice needed to
+be offered to the customer before any disclosure occurred, not after.
+
+4. RECOMMENDATIONS
+The OPC recommended that Home Depot (a) cease disclosing e-receipt customers' information to Meta
+until valid consent mechanisms were implemented; (b) if the practice were to resume, obtain express,
+prior, opt-in consent; and (c) update its customer-facing communications to present, at the point
+of the e-receipt request itself, what information would be shared, why, how Meta itself might use
+that information (including for its own ad-targeting purposes), and how a customer could decline or
+withdraw consent — together with a more detailed description of the practice and withdrawal
+mechanism in Home Depot's general Privacy Statement.
+
+5. OUTCOME
+Home Depot discontinued use of the Offline Conversions tool in October 2022, satisfying the first
+recommendation, and committed to implementing the remaining recommendations before resuming any
+similar practice. The OPC found the complaint well-founded and resolved. These were recommendations
+rather than binding orders, consistent with the OPC's authority under PIPEDA at the time of this
+finding.

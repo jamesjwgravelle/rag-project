@@ -1,0 +1,60 @@
+PIPEDA FINDINGS #2021-001 — CLEARVIEW AI, INC.
+Joint investigation: Office of the Privacy Commissioner of Canada (OPC), Commission d'acces a
+l'information du Quebec (CAI), Information and Privacy Commissioner of Alberta, and Information
+and Privacy Commissioner for British Columbia.
+Date issued: February 2, 2021.
+
+1. BACKGROUND
+Clearview AI, Inc., a U.S. company, scraped images of faces and associated data from publicly
+accessible websites, including social media platforms, and retained them indefinitely. Its
+database held more than three billion images worldwide, including images of a large number of
+people in Canada and of children. From these images, Clearview created biometric facial
+recognition vectors (mathematical representations of facial features) and offered a search tool
+built on them, marketed mainly to law enforcement. Various Canadian public and private
+organizations used trial accounts. Clearview did not seek consent from the individuals whose
+images it collected and processed.
+
+2. JURISDICTION
+The regulators found a real and substantial connection to Canada given Clearview's marketing to
+Canadian law enforcement agencies, the scale of Canadian images in its database, and data flows
+between Canada and the United States. Because Clearview collected personal information of
+individuals in Quebec, Alberta, and British Columbia, the equivalent provincial private-sector
+privacy statutes also applied alongside the federal Personal Information Protection and Electronic
+Documents Act (PIPEDA).
+
+3. VIOLATIONS FOUND
+3.1 Consent — PIPEDA section 6.1 and Principle 4.3 of Schedule 1; Alberta PIPA section 7; British
+Columbia PIPA sections 6 through 8; Quebec's Act respecting the protection of personal information
+in the private sector, sections 6 and 12 through 14.
+3.2 Appropriate purpose — PIPEDA section 5(3); Alberta PIPA sections 11, 16, and 19; British
+Columbia PIPA sections 11, 14, and 17; Quebec's Private Sector Act section 4.
+3.3 Quebec-specific biometric requirements — Quebec's Act to establish a legal framework for
+information technology, sections 44 and 45, for failing to obtain express consent to create a
+biometric database and failing to disclose that database to the CAI.
+
+4. REASONING
+4.1 On consent: facial biometric data is highly sensitive, so express consent was generally
+required. The "publicly available information" exception in the regulations did not apply, because
+that exception is limited to specific enumerated sources (such as public registries) and does not
+extend to images posted on social media or indexed by search engines. Quebec's statute contains no
+equivalent exception for information merely posted online.
+4.2 On appropriate purpose: the regulators found Clearview's purpose inappropriate under the
+"reasonable person" test. Mass, indiscriminate scraping of images for a commercial biometric
+identification product was unrelated to the purposes for which individuals originally posted their
+images, created a risk of significant harm to individuals (the vast majority of whom had never
+been and would never be connected to any criminal investigation), and exposed sensitive biometric
+data to breach risk — a risk that had already materialized twice in Clearview's history.
+4.3 The regulators noted, without making a formal finding, concerns about the accuracy of facial
+recognition technology generally, particularly across demographic groups, and about the
+reliability of Clearview's own internal accuracy testing.
+
+5. OUTCOME AND RECOMMENDATIONS
+The complaint was found well-founded. The regulators recommended that Clearview:
+(a) cease offering its facial recognition services to clients in Canada;
+(b) cease collecting, using, and disclosing images and biometric facial arrays of individuals in
+Canada; and
+(c) delete all previously collected images and biometric arrays of individuals in Canada.
+Clearview disagreed with the findings and did not commit to implementing the recommendations,
+though it had already withdrawn from the Canadian market during the course of the investigation.
+The regulators stated they would consider other enforcement options available to them if Clearview
+did not comply.
