@@ -161,6 +161,58 @@ when the answer happens to be correct.
 expected source exists and every expected phrase sits inside a single chunk.
 A typo in an eval file would otherwise show up as a retrieval failure.
 
+### Results
+
+First run, top_k=4, `BAAI/bge-small-en-v1.5` embeddings, local Ollama model
+for generation.
+
+| Eval set | Category | n | Recall@4 | Hit@1 | Phrase hit | Declined |
+|---|---|---|---|---|---|---|
+| Basic | basic | 8 | 100% | 100% | – | – |
+| Hard | paraphrase | 6 | 100% | 83% | 100% | – |
+| Hard | multi_doc | 3 | 100% | 100% | – | – |
+| Hard | chunk_level | 3 | 100% | 100% | 67% | – |
+| Hard | unanswerable | 3 | – | – | – | 100% |
+
+**What the two misses show**
+
+- **Right document, wrong section (chunk_level).** For "By what date did
+  LifeLabs have to clarify its status under PHIPA…?", all four retrieved
+  chunks came from the correct document, but none contained the answer. The
+  question's wording matches order (5) in the *Orders* section, so that's what
+  retrieval returned. The date itself is in a separate *Deadlines* section.
+  Chunking separated the answer from the context that describes it, which is
+  one of the most common RAG failure modes. Contextual chunking (prepending a
+  short description of where each chunk sits in its document before
+  embedding) or reranking would address it.
+- **Found but not ranked first (paraphrase).** The Clearview "photos posted
+  publicly" question retrieved the right document, but not as the top result.
+  This is the gap that cross-encoder reranking is designed to close.
+
+**Similarity scores can't detect unanswerable questions**
+
+The model declined all three unanswerable questions, so generation stayed
+grounded in the documents. The retrieval scores show why that step matters:
+
+| Unanswerable question | Top similarity |
+|---|---|
+| Which cybersecurity firm detected the LifeLabs breach? | 0.802 |
+| What fine did the OPC impose on Clearview AI? | 0.778 |
+| What did the OEB decide in its latest rate case? (out of domain) | 0.607 |
+
+Questions about a company in the corpus score high whether or not the corpus
+actually answers them. A similarity cutoff would let the first two through.
+Only an instruction to answer strictly from the excerpts, and to say so when
+they don't contain the answer, catches them.
+
+**Limits of these numbers**
+
+The corpus is four documents (27 chunks), so retrieval has few chances to go
+wrong. Even the "hard" multi-document question that needs three of four
+documents in the top 4 passes partly because there are so few candidates.
+These scores would be expected to drop on a corpus of hundreds of findings.
+The value of the harness is that it would show where and by how much.
+
 ## Design notes / what's intentionally simple right now
 
 This is stage one of a build — dense retrieval only, no reranking, no
