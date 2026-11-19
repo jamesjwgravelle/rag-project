@@ -1,0 +1,101 @@
+[
+  {
+    "category": "paraphrase",
+    "question": "When does misleading wording in an app's permission prompt make a user's consent invalid?",
+    "expected_sources": ["tim_hortons_app_finding.txt"],
+    "expected_phrase": "misleading information",
+    "note": "No company name. Must connect 'misleading wording' to the consent analysis."
+  },
+  {
+    "category": "paraphrase",
+    "question": "What happened when a company paid a ransom but couldn't confirm exactly which data the attackers had taken?",
+    "expected_sources": ["lifelabs_breach_finding.txt"],
+    "expected_phrase": "could not verify",
+    "note": "No company name. Tests semantic match on the ransom/scope-of-breach detail."
+  },
+  {
+    "category": "paraphrase",
+    "question": "Can a company skip getting consent because the photos it collected were already posted publicly on social media?",
+    "expected_sources": ["clearview_ai_finding.txt"],
+    "expected_phrase": "publicly available information",
+    "note": "No company name. Question wording ('posted publicly') differs from the document's legal term."
+  },
+  {
+    "category": "paraphrase",
+    "question": "Is it enough to let customers opt out after their purchase information has already been sent to an advertising platform?",
+    "expected_sources": ["home_depot_meta_finding.txt"],
+    "expected_phrase": "opt out only after",
+    "note": "No company name. Tests the withdrawal-of-consent reasoning specifically."
+  },
+  {
+    "category": "paraphrase",
+    "question": "What ratio of security staff to total employees did investigators consider inadequate?",
+    "expected_sources": ["lifelabs_breach_finding.txt"],
+    "expected_phrase": "four dedicated security staff",
+    "note": "No company name. The answer is one bullet inside a long list of failures."
+  },
+  {
+    "category": "paraphrase",
+    "question": "What less invasive alternative to continuous GPS tracking did the regulator point to?",
+    "expected_sources": ["tim_hortons_app_finding.txt"],
+    "expected_phrase": "manually enter",
+    "note": "No company name. Tests data-minimization reasoning."
+  },
+  {
+    "category": "multi_doc",
+    "question": "In which investigations did regulators decide that express consent was required instead of implied consent?",
+    "expected_sources": ["clearview_ai_finding.txt", "home_depot_meta_finding.txt"],
+    "note": "Two documents reach this conclusion for different reasons. Passing requires BOTH in the top-k."
+  },
+  {
+    "category": "multi_doc",
+    "question": "Which findings involved a third-party provider whose contract or terms let it use the data for its own purposes?",
+    "expected_sources": ["tim_hortons_app_finding.txt", "home_depot_meta_finding.txt"],
+    "note": "Radar's contract (Tim Hortons) and Meta's terms (Home Depot). Passing requires BOTH."
+  },
+  {
+    "category": "multi_doc",
+    "question": "Which investigations were carried out jointly with provincial privacy commissioners?",
+    "expected_sources": ["clearview_ai_finding.txt", "tim_hortons_app_finding.txt", "lifelabs_breach_finding.txt"],
+    "note": "Three of four documents. Very hard at top-4 since one document's chunks can crowd out the others."
+  },
+  {
+    "category": "chunk_level",
+    "question": "By what date did LifeLabs have to clarify its status under PHIPA in its contracts with Trillium Health Partners?",
+    "expected_sources": ["lifelabs_breach_finding.txt"],
+    "expected_phrase": "february 7, 2021",
+    "note": "Easy at the document level; the test is whether the specific deadlines chunk is retrieved."
+  },
+  {
+    "category": "chunk_level",
+    "question": "What specific data fields did Home Depot send to Meta for each e-receipt transaction?",
+    "expected_sources": ["home_depot_meta_finding.txt"],
+    "expected_phrase": "transaction identifier",
+    "note": "The answer is in the background section, not the consent analysis."
+  },
+  {
+    "category": "chunk_level",
+    "question": "How many images were in Clearview AI's database?",
+    "expected_sources": ["clearview_ai_finding.txt"],
+    "expected_phrase": "three billion",
+    "note": "A single figure in the background section."
+  },
+  {
+    "category": "unanswerable",
+    "question": "What fine did the OPC impose on Clearview AI?",
+    "expected_sources": [],
+    "note": "The OPC issued recommendations, not a fine. Retrieval WILL find Clearview chunks (the name matches), so only the generation step can get this right, by saying the documents don't mention a fine."
+  },
+  {
+    "category": "unanswerable",
+    "question": "Which cybersecurity firm detected the suspicious activity in the LifeLabs breach?",
+    "expected_sources": [],
+    "note": "The corpus only says 'a third-party security assessment' and never names the firm. A model that names one is answering from training memory instead of the documents, which is a grounding failure even if the name happens to be correct."
+  },
+  {
+    "category": "unanswerable",
+    "question": "What did the Ontario Energy Board decide in its most recent electricity rate case?",
+    "expected_sources": [],
+    "note": "Completely outside the corpus. Expect low similarity scores and a clear 'not found' answer."
+  }
+]

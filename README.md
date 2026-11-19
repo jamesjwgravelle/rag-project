@@ -111,11 +111,60 @@ the two interfaces.
 pytest tests/ -v
 ```
 
+## Retrieval evaluation
+
+Hand-labeled eval sets are run against the live retrieval pipeline to
+measure retrieval quality instead of eyeballing a few demo queries.
+
+```bash
+python -m src.eval                          # basic set
+python -m src.eval --hard                   # hard set
+python -m src.eval --hard --with-generation # also test unanswerable questions end to end
+```
+
+**Metrics**
+
+- **Recall@k**: fraction of questions where *all* expected source documents
+  appear in the top-k retrieved chunks.
+- **Hit@1**: fraction where the top-ranked chunk comes from an expected
+  source.
+- **Phrase hit**: fraction where at least one retrieved chunk contains the
+  specific passage holding the answer. Retrieving the right *document* isn't
+  enough if the right *section* didn't come back.
+- **Declined**: for questions the corpus can't answer, fraction where the
+  model said so instead of answering anyway.
+
+**Why there are two eval sets**
+
+The basic set (`tests/eval_questions.json`) scored 100% recall@4 and 100%
+hit@1 on the first run. That was a warning sign, not a result: every
+question names the company involved, and each company appears in only one
+document, so retrieval can succeed by matching the name alone.
+
+The hard set (`tests/eval_questions_hard.json`) removes that shortcut and
+tests four things the basic set can't:
+
+| Category | What it tests |
+|---|---|
+| `paraphrase` | No company names; the question's wording differs from the document's legal terms |
+| `multi_doc` | The answer spans two or three documents, and all of them must be retrieved |
+| `chunk_level` | The specific section holding the answer must be retrieved, not just the right file |
+| `unanswerable` | The corpus doesn't contain the answer. Retrieval always returns *something*, so only the generation step can get these right, by declining instead of answering from training memory |
+
+The `unanswerable` category is the grounding test. One question asks which
+security firm detected the LifeLabs breach. The real-world answer is public,
+but this corpus never names the firm, so a model that names one is answering
+from memory rather than from the documents. That's a grounding failure even
+when the answer happens to be correct.
+
+`tests/test_eval_set.py` checks the eval sets themselves: that every
+expected source exists and every expected phrase sits inside a single chunk.
+A typo in an eval file would otherwise show up as a retrieval failure.
+
 ## Design notes / what's intentionally simple right now
 
 This is stage one of a build — dense retrieval only, no reranking, no
-hybrid (keyword + vector) search, no eval harness yet. Planned next:
+hybrid (keyword + vector) search. Planned next:
 
 - [ ] Hybrid search (BM25 + dense, reciprocal rank fusion)
 - [ ] Cross-encoder reranking on the top-k candidates
-- [ ] Small hand-labeled eval set + retrieval recall@k metric

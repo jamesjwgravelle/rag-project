@@ -1,0 +1,34 @@
+[
+  {
+    "question": "Why did the regulators reject the 'publicly available information' exception for Clearview AI?",
+    "expected_source": "clearview_ai_finding.txt"
+  },
+  {
+    "question": "What made Clearview AI's purpose for collecting facial images inappropriate?",
+    "expected_source": "clearview_ai_finding.txt"
+  },
+  {
+    "question": "Why wasn't the Tim Hortons app's consent considered valid for background location tracking?",
+    "expected_source": "tim_hortons_app_finding.txt"
+  },
+  {
+    "question": "What did the OPC say about the Tim Hortons app collecting location data it never actually used?",
+    "expected_source": "tim_hortons_app_finding.txt"
+  },
+  {
+    "question": "What security vulnerabilities allowed attackers into LifeLabs' systems?",
+    "expected_source": "lifelabs_breach_finding.txt"
+  },
+  {
+    "question": "How many individuals were affected by the LifeLabs data breach?",
+    "expected_source": "lifelabs_breach_finding.txt"
+  },
+  {
+    "question": "Why wasn't Home Depot's implied consent sufficient for sharing data with Meta?",
+    "expected_source": "home_depot_meta_finding.txt"
+  },
+  {
+    "question": "What could Meta do with the hashed email data Home Depot shared with it?",
+    "expected_source": "home_depot_meta_finding.txt"
+  }
+]
